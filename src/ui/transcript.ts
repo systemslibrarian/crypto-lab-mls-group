@@ -27,6 +27,12 @@ export function renderTranscriptPanel(entries: TranscriptEntry[]): HTMLDivElemen
       tag.textContent = `AEAD tag: ${item.tag}`;
       row.appendChild(tag);
     }
+    if (item.reuseGuard) {
+      const guard = document.createElement('small');
+      guard.textContent = `Received reuse guard: ${item.reuseGuard}`;
+      guard.style.display = 'block';
+      row.appendChild(guard);
+    }
     if (item.ciphertext) {
       const ct = document.createElement('small');
       ct.textContent = `ciphertext: ${item.ciphertext}`;

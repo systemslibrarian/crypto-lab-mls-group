@@ -1,8 +1,9 @@
-import { randomBytes, sha256Digest, utf8, u16be } from '../crypto/ciphersuite';
+import { hex, randomBytes, sha256Digest, utf8, u16be } from '../crypto/ciphersuite';
 import { deriveSecret, expandWithLabel } from '../crypto/hkdf';
 import { deriveEpochSecrets, EpochSecrets } from './key-schedule';
 import { memberName } from './members';
 import { RatchetTree } from '../tree/ratchet-tree';
+import { sealApplication, openApplication } from './application-message';
 
 export interface TranscriptEntry {
   kind: 'proposal' | 'commit' | 'welcome' | 'application';
@@ -13,6 +14,7 @@ export interface TranscriptEntry {
   senderLeaf?: number;
   tag?: string;
   ciphertext?: string;
+  reuseGuard?: string;
 }
 
 // Plain-English explanation of the most recent action, shown prominently so a
@@ -30,30 +32,7 @@ interface SenderRatchet {
   appSecret: Uint8Array;
 }
 
-// RFC 9420 §9.1 — per-generation key/nonce derivation from application ratchet
-async function privateMessageEncrypt(
-  appSecret: Uint8Array,
-  generation: number,
-  senderLeaf: number,
-  epoch: number,
-  plaintext: Uint8Array
-): Promise<{ ciphertext: Uint8Array; tag: string }> {
-  const key   = expandWithLabel(appSecret, 'key',        new Uint8Array(), 16);
-  const nonce = expandWithLabel(appSecret, 'nonce',      new Uint8Array(), 12);
-  const reuseGuard = randomBytes(4);
-  // Local teaching layout. RFC 9420 §6.3.1 guards the
-  // nonce's first four bytes; this model guards bytes 8–11 instead.
-  const finalNonce = new Uint8Array(nonce);
-  for (let i = 0; i < 4; i++) finalNonce[8 + i] ^= reuseGuard[i];
 
-  const aad = utf8(JSON.stringify({ epoch, generation, senderLeaf, content_type: 'application' }));
-  const k = await crypto.subtle.importKey('raw', key, 'AES-GCM', false, ['encrypt']);
-  const out = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: finalNonce, additionalData: aad }, k, plaintext));
-
-  // AEAD tag = last 16 bytes of AES-GCM output
-  const tag = Array.from(out.slice(-16)).map((b) => b.toString(16).padStart(2, '0')).join('');
-  return { ciphertext: out, tag };
-}
 
 // Seed a fresh ratchet for a leaf from the epoch's encryption_secret (RFC 9420 §9)
 function seedRatchet(encryptionSecret: Uint8Array, leafIndex: number): SenderRatchet {
@@ -149,32 +128,31 @@ export class GroupStateModel {
       return;
     }
 
-    ratchet.appGeneration += 1;
-    // Advance the ratchet first, derive key/nonce from current appSecret
-    const { ciphertext, tag } = await privateMessageEncrypt(
-      ratchet.appSecret,
-      ratchet.appGeneration,
-      senderLeaf,
-      this.epoch,
-      utf8(text)
-    );
-    // Advance ratchet secret after use (forward secrecy)
-    ratchet.appSecret = deriveSecret(ratchet.appSecret, 'app');
+    // Reserve the generation before WebCrypto yields, including concurrent sends.
+    const secret = ratchet.appSecret;
+    const epoch = this.epoch;
+    const generation = ++ratchet.appGeneration;
+    const members = this.activeMembers();
+    ratchet.appSecret = deriveSecret(secret, 'app');
 
-    const ctHex = Array.from(ciphertext.slice(0, 12)).map((b) => b.toString(16).padStart(2, '0')).join('');
+    const message = await sealApplication(secret, { epoch, generation, senderLeaf }, utf8(text));
+    const received = await openApplication(secret, message);
+    const { ciphertext, senderData } = message;
+    const ctHex = hex(ciphertext.slice(0, 12));
 
     const entry: TranscriptEntry = {
       kind: 'application',
       summary: `${memberName(senderLeaf)} → group`,
-      detail: text,
-      epoch: this.epoch,
-      generation: ratchet.appGeneration,
+      detail: new TextDecoder().decode(received),
+      epoch,
+      generation,
       senderLeaf,
-      tag,
+      tag: hex(ciphertext.slice(-16)),
+      reuseGuard: hex(senderData.reuseGuard),
       ciphertext: `${ctHex}… (${ciphertext.length}B)`
     };
     this.transcript.unshift(entry);
-    for (const leaf of this.activeMembers()) {
+    for (const leaf of members) {
       const history = this.applicationHistories.get(leaf) ?? [];
       history.push({ ...entry });
       this.applicationHistories.set(leaf, history);

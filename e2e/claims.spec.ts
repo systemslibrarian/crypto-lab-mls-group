@@ -517,5 +517,5 @@ test('teaching scope describes the unsigned group and its simplified message flo
   await page.goto('.');
   await expect(page.locator('.cl-hero-sub')).toContainText('Unsigned teaching subset');
   await expect(page.locator('#implementation-scope')).toContainText('without validating and consuming a separate KeyPackage');
-  await expect(page.locator('#implementation-scope')).toContainText('last four bytes');
+  await expect(page.locator('#implementation-scope')).toContainText('first four bytes');
 });
