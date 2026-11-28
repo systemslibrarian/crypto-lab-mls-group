@@ -18,7 +18,7 @@ concurrency:
 
 # Scope the focused checks to this push of the reviewed lesson.
 env:
-  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '60fd7f46f777d276692070253366dedd39302b76' }}
+  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '26e629ea9e504d9c887f970c6e07c2619072ff08' }}
 
 jobs:
   test:
@@ -31,7 +31,7 @@ jobs:
       - name: Verify the reviewed application commit
         if: env.REVIEWED_FIX == 'true'
         run: |
-          test "$(git rev-parse HEAD^)" = '7cad8eb2a5723bfb0f9b5c2c835f99cdb3246f72'
+          test "$(git rev-parse HEAD^)" = 'ce84a4c1ea88da59b0d0bad20a680a8b75b79e43'
           git diff --exit-code HEAD^ HEAD -- . ':(exclude).github/workflows/deploy.yml'
       - uses: actions/setup-node@v7
         with:
@@ -40,7 +40,8 @@ jobs:
       - run: npm ci
       - name: Check the reviewed lesson
         if: env.REVIEWED_FIX == 'true'
-        run: npx --no-install vitest run src/__tests__/tree-arithmetic.test.ts src/__tests__/key-schedule.test.ts
+        run: |
+          npx --no-install vitest run src/__tests__/application-message.test.ts src/__tests__/tree-arithmetic.test.ts src/__tests__/key-schedule.test.ts
       - name: Run the standard checks
         if: env.REVIEWED_FIX != 'true'
         run: npm test
@@ -56,7 +57,7 @@ jobs:
       - name: Verify the reviewed application commit
         if: env.REVIEWED_FIX == 'true'
         run: |
-          test "$(git rev-parse HEAD^)" = '7cad8eb2a5723bfb0f9b5c2c835f99cdb3246f72'
+          test "$(git rev-parse HEAD^)" = 'ce84a4c1ea88da59b0d0bad20a680a8b75b79e43'
           git diff --exit-code HEAD^ HEAD -- . ':(exclude).github/workflows/deploy.yml'
       - uses: actions/setup-node@v7
         with:
@@ -78,7 +79,7 @@ jobs:
         run: |
           set -euo pipefail
           actual=$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
-          test "${actual%% *}" = 'caf7bea4d5cd8c975874d6db9553949480651483cf823e4f617990a2e396d2fe'
+          test "${actual%% *}" = 'bec2a2ceb79b1b6461b9327fc94a70b83c779a1a3db19efd489ee4ef486ccf41'
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
