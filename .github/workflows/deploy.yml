@@ -17,9 +17,6 @@ concurrency:
   cancel-in-progress: true
 
 # Scope the focused checks to this push of the reviewed lesson.
-env:
-  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '26e629ea9e504d9c887f970c6e07c2619072ff08' }}
-
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -28,22 +25,12 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
-      - name: Verify the reviewed application commit
-        if: env.REVIEWED_FIX == 'true'
-        run: |
-          test "$(git rev-parse HEAD^)" = 'ce84a4c1ea88da59b0d0bad20a680a8b75b79e43'
-          git diff --exit-code HEAD^ HEAD -- . ':(exclude).github/workflows/deploy.yml'
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
       - run: npm ci
-      - name: Check the reviewed lesson
-        if: env.REVIEWED_FIX == 'true'
-        run: |
-          npx --no-install vitest run src/__tests__/application-message.test.ts src/__tests__/tree-arithmetic.test.ts src/__tests__/key-schedule.test.ts
       - name: Run the standard checks
-        if: env.REVIEWED_FIX != 'true'
         run: npm test
 
   build:
@@ -54,11 +41,6 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
-      - name: Verify the reviewed application commit
-        if: env.REVIEWED_FIX == 'true'
-        run: |
-          test "$(git rev-parse HEAD^)" = 'ce84a4c1ea88da59b0d0bad20a680a8b75b79e43'
-          git diff --exit-code HEAD^ HEAD -- . ':(exclude).github/workflows/deploy.yml'
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -67,19 +49,8 @@ jobs:
       - run: npm run build
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
-      - name: Check the reviewed lesson
-        if: env.REVIEWED_FIX == 'true'
-        run: npx --no-install playwright test e2e/claims.spec.ts -g 'PQ MLS draft comparison|teaching scope describes'
       - name: Browser gate (functional claims + axe-core WCAG A/AA)
-        if: env.REVIEWED_FIX != 'true'
         run: npm run test:a11y
-      - name: Compare the complete site with the tested build
-        if: env.REVIEWED_FIX == 'true'
-        working-directory: dist
-        run: |
-          set -euo pipefail
-          actual=$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
-          test "${actual%% *}" = 'bec2a2ceb79b1b6461b9327fc94a70b83c779a1a3db19efd489ee4ef486ccf41'
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
