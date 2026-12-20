@@ -19,7 +19,7 @@ const OPTIONS = [
     signature: 'Ed25519 (classical)',
     confidentiality: 'Post-quantum against passive attackers only',
     authentication: 'Classical only',
-    lesson: 'The hybrid KEM addresses passive harvest-now-decrypt-later attacks, but Ed25519 authentication remains classical. An attacker able to forge its signatures or identity credentials could inject KeyPackages or group operations and compromise later epochs. This is not full post-quantum security.'
+    lesson: 'Quantum computers exist today. A much larger, fault-tolerant machine could put recorded key exchanges at risk. The hybrid KEM addresses passive harvest-now-decrypt-later attacks, but Ed25519 authentication remains classical. An attacker able to forge its signatures or identity credentials could inject KeyPackages or group operations and compromise later epochs. This is not full post-quantum security.'
   },
   {
     label: 'Draft hybrid KEM + post-quantum signature',
