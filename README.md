@@ -96,3 +96,15 @@ committing steps advance the epoch.
 ## Research review extension 31 October 2026
 
 R20261031-03: Application histories are retained per recipient. A separate AES-GCM/ECDSA teaching transport contrasts authentic malicious-member poll equivocation with honest edit reconciliation, missing/altered edit sets and malformed ciphertext. Key equality never establishes application consistency. The main unsigned MLS teaching model and its TreeKEM convergence behavior are preserved.
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **Messaging Layer Security.** R. Barnes, B. Beurdouche, R. Robert, J. Millican, E. Omara, K. Cohn-Gordon. The Messaging Layer Security (MLS) Protocol. RFC 9420, 2023. [doi:10.17487/RFC9420](https://doi.org/10.17487/RFC9420). The complete MLS protocol specification used as the reference for this teaching subset.
+- **X25519 primitive.** A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. [doi:10.17487/RFC7748](https://doi.org/10.17487/RFC7748). The function reference for the key-agreement primitive used in the tree model.
+- **HKDF primitive.** Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). The key-derivation function used in the lab’s epoch and tree-key calculations.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

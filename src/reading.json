@@ -1,0 +1,26 @@
+[
+  {
+    "citation": "R. Barnes, B. Beurdouche, R. Robert, J. Millican, E. Omara, K. Cohn-Gordon. The Messaging Layer Security (MLS) Protocol. RFC 9420, 2023.",
+    "doi": "10.17487/RFC9420",
+    "catalogId": "CL18901",
+    "checkedUtc": "2026-12-21",
+    "label": "Messaging Layer Security",
+    "note": "The complete MLS protocol specification used as the reference for this teaching subset."
+  },
+  {
+    "label": "X25519 primitive",
+    "citation": "A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016.",
+    "doi": "10.17487/RFC7748",
+    "catalogId": "CL18696",
+    "checkedUtc": "2026-12-21",
+    "note": "The function reference for the key-agreement primitive used in the tree model."
+  },
+  {
+    "label": "HKDF primitive",
+    "citation": "Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010.",
+    "doi": "10.17487/RFC5869",
+    "catalogId": "CL18604",
+    "checkedUtc": "2026-12-21",
+    "note": "The key-derivation function used in the lab’s epoch and tree-key calculations."
+  }
+]
