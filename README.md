@@ -104,6 +104,8 @@ R20261031-03: Application histories are retained per recipient. A separate AES-G
 - **Messaging Layer Security.** R. Barnes, B. Beurdouche, R. Robert, J. Millican, E. Omara, K. Cohn-Gordon. The Messaging Layer Security (MLS) Protocol. RFC 9420, 2023. [doi:10.17487/RFC9420](https://doi.org/10.17487/RFC9420). The complete MLS protocol specification used as the reference for this teaching subset.
 - **X25519 primitive.** A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. [doi:10.17487/RFC7748](https://doi.org/10.17487/RFC7748). The function reference for the key-agreement primitive used in the tree model.
 - **HKDF primitive.** Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). The key-derivation function used in the lab’s epoch and tree-key calculations.
+- **MLS system architecture.** B. Beurdouche, E. Rescorla, E. Omara, S. Inguva, A. Duric. The Messaging Layer Security (MLS) Architecture. RFC 9750, RFC Editor, 2025. [doi:10.17487/RFC9750](https://doi.org/10.17487/RFC9750). Explains the delivery and authentication services surrounding an MLS group. The lab’s documented omissions remain relevant when comparing its teaching subset with a complete system.
+- **GCM application-message encryption.** Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D). The authenticated-encryption specification for the lab’s AES-128-GCM messages. MLS key derivation and message framing are specified separately in RFC 9420.
 
 <!-- END GENERATED FURTHER READING -->
 

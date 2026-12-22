@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T12:26:00.773392+00:00",
+  "checkedUtc": "2026-12-22T00:25:50.528051+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -59,6 +59,49 @@
       "officialSource": "https://www.rfc-editor.org/info/rfc5869",
       "crossrefSource": "https://api.crossref.org/works/10.17487/RFC5869",
       "note": null
+    },
+    {
+      "doi": "10.17487/RFC9750",
+      "crossrefDoi": "10.17487/rfc9750",
+      "title": "The Messaging Layer Security (MLS) Architecture",
+      "authors": [
+        "B. Beurdouche",
+        "E. Rescorla",
+        "E. Omara",
+        "S. Inguva",
+        "A. Duric"
+      ],
+      "editors": [],
+      "year": 2025,
+      "publisher": "RFC Editor",
+      "citation": "B. Beurdouche, E. Rescorla, E. Omara, S. Inguva, A. Duric. The Messaging Layer Security (MLS) Architecture. RFC 9750, RFC Editor, 2025.",
+      "officialSource": "https://www.rfc-editor.org/info/rfc9750",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9750",
+      "catalogId": null,
+      "checkedUtc": "2026-12-22T00:25:50.527883+00:00",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc9750.html",
+      "editionNote": "April 2025 Informational RFC. Architecture and integration guidance, separate from the RFC 9420 protocol specification.",
+      "catalogIdentityStatus": "Current Master Catalog identity unresolved; no catalog identifier inferred."
+    },
+    {
+      "doi": "10.6028/NIST.SP.800-38D",
+      "crossrefDoi": "10.6028/nist.sp.800-38d",
+      "title": "Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC",
+      "authors": [
+        "Morris J. Dworkin"
+      ],
+      "editors": [],
+      "year": 2007,
+      "publisher": "National Institute of Standards and Technology",
+      "citation": "Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007.",
+      "officialSource": "https://csrc.nist.gov/pubs/sp/800/38/d/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.SP.800-38D",
+      "catalogId": "CL11469",
+      "checkedUtc": "2026-12-22T00:25:50.528044+00:00",
+      "editionNote": "November 2007 final edition. Full title and author byline follow the official NIST publication; Crossref's truncated title remains in the retained response. NIST has announced a revision.",
+      "catalogRowAtCheck": 35035,
+      "catalogIdentityStatus": "Previously verified exact-DOI catalog identity retained; the catalog was not independently re-reviewed in this batch."
     }
-  ]
+  ],
+  "enrichmentScope": "Add directly relevant protocol, construction and secure-implementation references for existing lab panels; preserve prior citations, application behavior and rollout acceptance states."
 }

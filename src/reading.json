@@ -22,5 +22,21 @@
     "catalogId": "CL18604",
     "checkedUtc": "2026-12-21",
     "note": "The key-derivation function used in the lab’s epoch and tree-key calculations."
+  },
+  {
+    "label": "MLS system architecture",
+    "citation": "B. Beurdouche, E. Rescorla, E. Omara, S. Inguva, A. Duric. The Messaging Layer Security (MLS) Architecture. RFC 9750, RFC Editor, 2025.",
+    "doi": "10.17487/RFC9750",
+    "catalogId": null,
+    "checkedUtc": "2026-12-22",
+    "note": "Explains the delivery and authentication services surrounding an MLS group. The lab’s documented omissions remain relevant when comparing its teaching subset with a complete system."
+  },
+  {
+    "label": "GCM application-message encryption",
+    "citation": "Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007.",
+    "doi": "10.6028/NIST.SP.800-38D",
+    "catalogId": "CL11469",
+    "checkedUtc": "2026-12-22",
+    "note": "The authenticated-encryption specification for the lab’s AES-128-GCM messages. MLS key derivation and message framing are specified separately in RFC 9420."
   }
 ]
