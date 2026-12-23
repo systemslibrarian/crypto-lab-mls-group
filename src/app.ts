@@ -9,6 +9,7 @@ import { memberName } from './group/members';
 import { deriveConvergence } from './tree/treekem';
 import { expandWithLabel } from './crypto/hkdf';
 import { randomBytes, u16be, utf8 } from './crypto/ciphersuite';
+import { renderExhibitStrip, markCurrentExhibit, followExhibitStrip } from './ui/exhibit-strip';
 
 // ── small helpers ──────────────────────────────────────────────────────────
 const snip = (b: Uint8Array, n = 8): string =>
@@ -1114,6 +1115,15 @@ export function renderApp(root: HTMLDivElement, state: GroupStateModel = createI
     })
   );
 
+  // Every exhibit panel gets a stable id for the exhibit strip, the same
+  // whether it shows in full or as a locked teaser.
+  const strip: Array<{ id: string; title: string }> = [];
+  const exhibit = (el: HTMLElement, title: string): HTMLElement => {
+    el.id = `exhibit-${strip.length + 1}`;
+    strip.push({ id: el.id, title });
+    return el;
+  };
+
   main.appendChild(scope);
   main.appendChild(renderStatusBanner(state, animate, rerender, guard));
   if (state.tour.active) {
@@ -1123,10 +1133,10 @@ export function renderApp(root: HTMLDivElement, state: GroupStateModel = createI
 
   // Always-on core: the tree, the controls to drive it, and the dual-track
   // narration + transcript. This is the newcomer's on-ramp — no proof panels yet.
-  main.appendChild(tree);
-  main.appendChild(controls);
-  main.appendChild(transcript);
-  main.appendChild(renderApplicationConsistency(state));
+  main.appendChild(exhibit(tree, 'Ratchet Tree'));
+  main.appendChild(exhibit(controls, 'Member Controls'));
+  main.appendChild(exhibit(transcript, 'Transcript'));
+  main.appendChild(exhibit(renderApplicationConsistency(state), 'Same epoch key, different conversations'));
 
   // A "explore on your own" affordance for learners who skip the tour: reveal all
   // the advanced panels at once. (The tour reveals them one at a time.)
@@ -1138,15 +1148,15 @@ export function renderApp(root: HTMLDivElement, state: GroupStateModel = createI
 
   // Gated proof/internals panels — hidden until revealed (by the tour, the
   // reveal-all control, or their own teaser button).
-  main.appendChild(gated(state, { key: 'keySchedule', title: 'Key Schedule', pitch: 'See the live epoch secrets: how init_secret + commit_secret are mixed and expanded into every key this epoch uses.' }, () => renderKeySchedule(state), rerender));
-  main.appendChild(gated(state, { key: 'convergence', title: 'TreeKEM Convergence', pitch: 'The core proof: every member independently derives the SAME root secret — and it equals this epoch’s commit_secret.' }, () => renderConvergencePanel(state, rerender, guard), rerender));
-  main.appendChild(gated(state, { key: 'fs', title: 'Forward Secrecy Walkthrough', pitch: 'Compare one sender’s first message key before and after an epoch update. The lesson retains the first value for comparison.' }, () => renderFsPanel(state, rerender, guard), rerender));
-  main.appendChild(gated(state, { key: 'pcs', title: 'PCS Recovery Walkthrough', pitch: 'Mark a member compromised, then have them commit an Update and watch the epoch secret change. The demo does not test an attacker who still controls the device or signing key.' }, () => renderPcsPanel(state, rerender, guard), rerender));
-  main.appendChild(gated(state, { key: 'access', title: 'Access Control: Removed Member', pitch: 'Prove a removed member is locked out: the group sends a real AES-GCM message they can no longer decrypt.' }, () => renderAccessPanel(state, rerender, guard), rerender));
-  main.appendChild(gated(state, { key: 'scenarios', title: 'Scenario Presets', pitch: 'One-click stories (add, remove, PCS recovery, churn) that each run real commits end to end.' }, () => renderScenarioPanel(state, rerender, guard), rerender));
-  main.appendChild(gated(state, { key: 'concepts', title: 'Concepts', pitch: 'Plain-English explainers: forward secrecy, post-compromise security, why a tree, and what’s real vs simulated here.' }, () => renderExplainer(), rerender));
-  main.appendChild(gated(state, { key: 'comparison', title: 'Comparison Panel', pitch: 'How MLS/TreeKEM compares to X3DH + Double Ratchet across scaling, cost, and security models.' }, () => renderComparisonPanel(), rerender));
-  main.appendChild(gated(state, { key: 'pqMls', title: 'Post-Quantum MLS Draft', pitch: 'Compare this classical suite with proposed ML-KEM suites: which protect confidentiality, and which add post-quantum signatures?' }, () => renderPqMlsComparison(), rerender));
+  main.appendChild(exhibit(gated(state, { key: 'keySchedule', title: 'Key Schedule', pitch: 'See the live epoch secrets: how init_secret + commit_secret are mixed and expanded into every key this epoch uses.' }, () => renderKeySchedule(state), rerender), 'Key Schedule'));
+  main.appendChild(exhibit(gated(state, { key: 'convergence', title: 'TreeKEM Convergence', pitch: 'The core proof: every member independently derives the SAME root secret — and it equals this epoch’s commit_secret.' }, () => renderConvergencePanel(state, rerender, guard), rerender), 'TreeKEM Convergence'));
+  main.appendChild(exhibit(gated(state, { key: 'fs', title: 'Forward Secrecy Walkthrough', pitch: 'Compare one sender’s first message key before and after an epoch update. The lesson retains the first value for comparison.' }, () => renderFsPanel(state, rerender, guard), rerender), 'Forward Secrecy Walkthrough'));
+  main.appendChild(exhibit(gated(state, { key: 'pcs', title: 'PCS Recovery Walkthrough', pitch: 'Mark a member compromised, then have them commit an Update and watch the epoch secret change. The demo does not test an attacker who still controls the device or signing key.' }, () => renderPcsPanel(state, rerender, guard), rerender), 'PCS Recovery Walkthrough'));
+  main.appendChild(exhibit(gated(state, { key: 'access', title: 'Access Control: Removed Member', pitch: 'Prove a removed member is locked out: the group sends a real AES-GCM message they can no longer decrypt.' }, () => renderAccessPanel(state, rerender, guard), rerender), 'Access Control: Removed Member'));
+  main.appendChild(exhibit(gated(state, { key: 'scenarios', title: 'Scenario Presets', pitch: 'One-click stories (add, remove, PCS recovery, churn) that each run real commits end to end.' }, () => renderScenarioPanel(state, rerender, guard), rerender), 'Scenario Presets'));
+  main.appendChild(exhibit(gated(state, { key: 'concepts', title: 'Concepts', pitch: 'Plain-English explainers: forward secrecy, post-compromise security, why a tree, and what’s real vs simulated here.' }, () => renderExplainer(), rerender), 'Concepts'));
+  main.appendChild(exhibit(gated(state, { key: 'comparison', title: 'Comparison Panel', pitch: 'How MLS/TreeKEM compares to X3DH + Double Ratchet across scaling, cost, and security models.' }, () => renderComparisonPanel(), rerender), 'Comparison Panel'));
+  main.appendChild(exhibit(gated(state, { key: 'pqMls', title: 'Post-Quantum MLS Draft', pitch: 'Compare this classical suite with proposed ML-KEM suites: which protect confidentiality, and which add post-quantum signatures?' }, () => renderPqMlsComparison(), rerender), 'Post-Quantum MLS Draft'));
 
   // Scrollable output regions (overflow:auto) must be keyboard-focusable and
   // named so keyboard users can reach their content (WCAG 2.1.1 /
@@ -1164,6 +1174,7 @@ export function renderApp(root: HTMLDivElement, state: GroupStateModel = createI
   }
 
   root.appendChild(header);
+  root.appendChild(renderExhibitStrip(strip));
   root.appendChild(main);
 
   if (previousFocusId) {
@@ -1172,6 +1183,9 @@ export function renderApp(root: HTMLDivElement, state: GroupStateModel = createI
       toRefocus.focus({ preventScroll: true });
     }
   }
+
+  followExhibitStrip();
+  markCurrentExhibit();
 
   return { themeButton };
 }
