@@ -29,7 +29,7 @@
     "doi": "10.1109/eurosp.2018.00036",
     "catalogId": "EP2017-0713",
     "checkedUtc": "2026-12-23",
-    "note": "Shows that in Signal, WhatsApp and Threema neither the integrity of group messages nor control over group membership is protected end to end, and that Signal's future secrecy does not hold for its groups; compare the lab's membership commits, removed-member lockout and PCS walkthrough."
+    "note": "Defines a security model for group messaging and, applying it to Signal, WhatsApp and Threema, finds that the integrity of group messages and the members' control over who is in the group are not protected end to end, and that Signal's future secrecy does not hold for its groups; compare the lab's membership commits, removed-member lockout and PCS walkthrough."
   },
   {
     "label": "Transcript-consistency attacks on group chats",
