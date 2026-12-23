@@ -142,17 +142,37 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Specifications and construction references for the protocols and primitives used in this lab.</p>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
     <ul role="list">
-      <li role="listitem"><strong>Messaging Layer Security.</strong> R. Barnes, B. Beurdouche, R. Robert, J. Millican, E. Omara, K. Cohn-Gordon. The Messaging Layer Security (MLS) Protocol. RFC 9420, 2023. <a href="https://doi.org/10.17487/RFC9420" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9420</a>. The complete MLS protocol specification used as the reference for this teaching subset.</li>
-      <li role="listitem"><strong>X25519 primitive.</strong> A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. <a href="https://doi.org/10.17487/RFC7748" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC7748</a>. The function reference for the key-agreement primitive used in the tree model.</li>
-      <li role="listitem"><strong>HKDF primitive.</strong> Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. <a href="https://doi.org/10.17487/RFC5869" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC5869</a>. The key-derivation function used in the lab’s epoch and tree-key calculations.</li>
-      <li role="listitem"><strong>MLS system architecture.</strong> B. Beurdouche, E. Rescorla, E. Omara, S. Inguva, A. Duric. The Messaging Layer Security (MLS) Architecture. RFC 9750, RFC Editor, 2025. <a href="https://doi.org/10.17487/RFC9750" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9750</a>. Explains the delivery and authentication services surrounding an MLS group. The lab’s documented omissions remain relevant when comparing its teaching subset with a complete system.</li>
-      <li role="listitem"><strong>GCM application-message encryption.</strong> Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. <a href="https://doi.org/10.6028/NIST.SP.800-38D" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-38D</a>. The authenticated-encryption specification for the lab’s AES-128-GCM messages. MLS key derivation and message framing are specified separately in RFC 9420.</li>
+      <li><strong>Messaging Layer Security.</strong> R. Barnes, B. Beurdouche, R. Robert, J. Millican, E. Omara, K. Cohn-Gordon. The Messaging Layer Security (MLS) Protocol. RFC 9420, 2023. <a href="https://doi.org/10.17487/RFC9420" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9420</a>. The complete MLS protocol specification used as the reference for this teaching subset.</li>
+      <li><strong>Origin of tree-based group keys (ART).</strong> Katriel Cohn-Gordon, Cas Cremers, Luke Garratt, Jon Millican, Kevin Milner. On Ends-to-Ends Encryption: Asynchronous Group Messaging with Strong Security Guarantees. ACM Conference on Computer and Communications Security (CCS), 2018, pp. 1802-1819. <a href="https://doi.org/10.1145/3243734.3243747" target="_blank" rel="noopener noreferrer">doi:10.1145/3243734.3243747</a>. Introduces Asynchronous Ratcheting Trees, tree-based Diffie-Hellman that gives a group a shared key even when no two members are online at once and lets it recover after a member is compromised; the tree idea behind this lab&#39;s ratchet tree and the property of its PCS walkthrough.</li>
+      <li><strong>Analysis of the MLS key schedule and TreeKEM.</strong> Chris Brzuska, Eric Cornelissen, Konrad Kohbrok. Security Analysis of the MLS Key Derivation. IEEE Symposium on Security and Privacy (S&amp;P), 2022, pp. 2535-2553. <a href="https://doi.org/10.1109/sp46214.2022.9833678" target="_blank" rel="noopener noreferrer">doi:10.1109/sp46214.2022.9833678</a>. Proves uniqueness and key indistinguishability for the MLS key schedule, TreeKEM and their composition in Draft 11, abstracting away signatures and authentication as this unsigned lab does; the derivations behind the Key Schedule and TreeKEM Convergence panels.</li>
+      <li><strong>Attacks on deployed group chats.</strong> Paul Rösler, Christian Mainka, Jörg Schwenk. More is Less: On the End-to-End Security of Group Chats in Signal, WhatsApp, and Threema. IEEE European Symposium on Security and Privacy (EuroS&amp;P), 2018, pp. 415-429. <a href="https://doi.org/10.1109/eurosp.2018.00036" target="_blank" rel="noopener noreferrer">doi:10.1109/eurosp.2018.00036</a>. Shows that in Signal, WhatsApp and Threema neither the integrity of group messages nor control over group membership is protected end to end, and that Signal&#39;s future secrecy does not hold for its groups; compare the lab&#39;s membership commits, removed-member lockout and PCS walkthrough.</li>
+      <li><strong>Transcript-consistency attacks on group chats.</strong> Gabriel K. Gegenhuber, Moritz Grefner, Maximilian Günther, Matthäus Wininger, David Schmidt, Aljosha Judmayer. Send and Pretend: Exploiting Transcript Consistency Issues in End-to-End Encrypted Group Chats. 35th USENIX Security Symposium, 2026, pp. 7115-7134 (arXiv version). <a href="https://doi.org/10.48550/arxiv.2607.27510" target="_blank" rel="noopener noreferrer">doi:10.48550/arxiv.2607.27510</a>. Shows that major end-to-end encrypted messengers let a malicious group member omit, reorder or alter what different recipients see, including rigged polls; the attack that the lab&#39;s “Same epoch key, different conversations” exhibit adapts.</li>
+      <li><strong>X25519 primitive.</strong> A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. <a href="https://doi.org/10.17487/RFC7748" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC7748</a>. The function reference for the key-agreement primitive used in the tree model.</li>
+      <li><strong>HKDF primitive.</strong> Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. <a href="https://doi.org/10.17487/RFC5869" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC5869</a>. The key-derivation function used in the lab’s epoch and tree-key calculations.</li>
+      <li><strong>MLS system architecture.</strong> B. Beurdouche, E. Rescorla, E. Omara, S. Inguva, A. Duric. The Messaging Layer Security (MLS) Architecture. RFC 9750, RFC Editor, 2025. <a href="https://doi.org/10.17487/RFC9750" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9750</a>. Explains the delivery and authentication services surrounding an MLS group. The lab’s documented omissions remain relevant when comparing its teaching subset with a complete system.</li>
+      <li><strong>GCM application-message encryption.</strong> Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. <a href="https://doi.org/10.6028/NIST.SP.800-38D" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-38D</a>. The authenticated-encryption specification for the lab’s AES-128-GCM messages. MLS key derivation and message framing are specified separately in RFC 9420.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-ratchet-wire/">Ratchet Wire</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-x3dh-wire/">X3DH Wire</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-hpke-envelope/">HPKE Envelope</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-noise-pipe/">Noise Pipe</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-hybrid-wire/">Hybrid Wire</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-kerberos/">Kerberos v5</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <footer class="scripture-footer" role="contentinfo">
       <p class="related-demos" role="group" aria-label="Related demos">Related demos:

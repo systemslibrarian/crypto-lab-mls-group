@@ -61,14 +61,6 @@ npm install
 npm run dev
 ```
 
-## Related Demos
-
-- [crypto-lab-ratchet-wire](https://systemslibrarian.github.io/crypto-lab-ratchet-wire/) — the pairwise Double Ratchet that MLS scales past for groups.
-- [crypto-lab-x3dh-wire](https://systemslibrarian.github.io/crypto-lab-x3dh-wire/) — X3DH asynchronous key agreement from the Signal stack.
-- [crypto-lab-noise-pipe](https://systemslibrarian.github.io/crypto-lab-noise-pipe/) — Noise handshake patterns for authenticated secure channels.
-- [crypto-lab-hybrid-wire](https://systemslibrarian.github.io/crypto-lab-hybrid-wire/) — hybrid X25519 + ML-KEM key exchange for transport.
-- [crypto-lab-kerberos](https://systemslibrarian.github.io/crypto-lab-kerberos/) — a classic ticket-based key distribution protocol.
-
 ## Testing
 
 Run the test suite (TreeKEM convergence, tree arithmetic, key schedule, forward secrecy, and removed-member lockout) with:
@@ -101,7 +93,13 @@ R20261031-03: Application histories are retained per recipient. A separate AES-G
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **Messaging Layer Security.** R. Barnes, B. Beurdouche, R. Robert, J. Millican, E. Omara, K. Cohn-Gordon. The Messaging Layer Security (MLS) Protocol. RFC 9420, 2023. [doi:10.17487/RFC9420](https://doi.org/10.17487/RFC9420). The complete MLS protocol specification used as the reference for this teaching subset.
+- **Origin of tree-based group keys (ART).** Katriel Cohn-Gordon, Cas Cremers, Luke Garratt, Jon Millican, Kevin Milner. On Ends-to-Ends Encryption: Asynchronous Group Messaging with Strong Security Guarantees. ACM Conference on Computer and Communications Security (CCS), 2018, pp. 1802-1819. [doi:10.1145/3243734.3243747](https://doi.org/10.1145/3243734.3243747). Introduces Asynchronous Ratcheting Trees, tree-based Diffie-Hellman that gives a group a shared key even when no two members are online at once and lets it recover after a member is compromised; the tree idea behind this lab's ratchet tree and the property of its PCS walkthrough.
+- **Analysis of the MLS key schedule and TreeKEM.** Chris Brzuska, Eric Cornelissen, Konrad Kohbrok. Security Analysis of the MLS Key Derivation. IEEE Symposium on Security and Privacy (S&P), 2022, pp. 2535-2553. [doi:10.1109/sp46214.2022.9833678](https://doi.org/10.1109/sp46214.2022.9833678). Proves uniqueness and key indistinguishability for the MLS key schedule, TreeKEM and their composition in Draft 11, abstracting away signatures and authentication as this unsigned lab does; the derivations behind the Key Schedule and TreeKEM Convergence panels.
+- **Attacks on deployed group chats.** Paul Rösler, Christian Mainka, Jörg Schwenk. More is Less: On the End-to-End Security of Group Chats in Signal, WhatsApp, and Threema. IEEE European Symposium on Security and Privacy (EuroS&P), 2018, pp. 415-429. [doi:10.1109/eurosp.2018.00036](https://doi.org/10.1109/eurosp.2018.00036). Shows that in Signal, WhatsApp and Threema neither the integrity of group messages nor control over group membership is protected end to end, and that Signal's future secrecy does not hold for its groups; compare the lab's membership commits, removed-member lockout and PCS walkthrough.
+- **Transcript-consistency attacks on group chats.** Gabriel K. Gegenhuber, Moritz Grefner, Maximilian Günther, Matthäus Wininger, David Schmidt, Aljosha Judmayer. Send and Pretend: Exploiting Transcript Consistency Issues in End-to-End Encrypted Group Chats. 35th USENIX Security Symposium, 2026, pp. 7115-7134 (arXiv version). [doi:10.48550/arxiv.2607.27510](https://doi.org/10.48550/arxiv.2607.27510). Shows that major end-to-end encrypted messengers let a malicious group member omit, reorder or alter what different recipients see, including rigged polls; the attack that the lab's “Same epoch key, different conversations” exhibit adapts.
 - **X25519 primitive.** A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. [doi:10.17487/RFC7748](https://doi.org/10.17487/RFC7748). The function reference for the key-agreement primitive used in the tree model.
 - **HKDF primitive.** Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). The key-derivation function used in the lab’s epoch and tree-key calculations.
 - **MLS system architecture.** B. Beurdouche, E. Rescorla, E. Omara, S. Inguva, A. Duric. The Messaging Layer Security (MLS) Architecture. RFC 9750, RFC Editor, 2025. [doi:10.17487/RFC9750](https://doi.org/10.17487/RFC9750). Explains the delivery and authentication services surrounding an MLS group. The lab’s documented omissions remain relevant when comparing its teaching subset with a complete system.
@@ -110,3 +108,16 @@ R20261031-03: Application histories are retained per recipient. A separate AES-G
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Ratchet Wire](https://systemslibrarian.github.io/crypto-lab-ratchet-wire/)
+- [X3DH Wire](https://systemslibrarian.github.io/crypto-lab-x3dh-wire/)
+- [HPKE Envelope](https://systemslibrarian.github.io/crypto-lab-hpke-envelope/)
+- [Noise Pipe](https://systemslibrarian.github.io/crypto-lab-noise-pipe/)
+- [Hybrid Wire](https://systemslibrarian.github.io/crypto-lab-hybrid-wire/)
+- [Kerberos v5](https://systemslibrarian.github.io/crypto-lab-kerberos/)
+
+<!-- END GENERATED RELATED DEMOS -->

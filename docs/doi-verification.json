@@ -101,6 +101,89 @@
       "editionNote": "November 2007 final edition. Full title and author byline follow the official NIST publication; Crossref's truncated title remains in the retained response. NIST has announced a revision.",
       "catalogRowAtCheck": 35035,
       "catalogIdentityStatus": "Previously verified exact-DOI catalog identity retained; the catalog was not independently re-reviewed in this batch."
+    },
+    {
+      "doi": "10.1145/3243734.3243747",
+      "title": "On Ends-to-Ends Encryption: Asynchronous Group Messaging with Strong Security Guarantees",
+      "authors": [
+        "Katriel Cohn-Gordon",
+        "Cas J. F. Cremers",
+        "Luke Garratt",
+        "Jon Millican",
+        "Kevin Milner"
+      ],
+      "year": 2018,
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "publisher": "Association for Computing Machinery",
+      "pages": "1802-1819",
+      "officialSource": "https://doi.org/10.1145/3243734.3243747",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3243734.3243747",
+      "catalogId": "EP2017-0666",
+      "catalogRowAtCheck": 19830,
+      "note": "The catalog row is the IACR ePrint 2017/666 version (year 2017, no DOI); OpenAlex gives the published CCS 2018 version with this DOI, the same title and the same first author.",
+      "citation": "Katriel Cohn-Gordon, Cas Cremers, Luke Garratt, Jon Millican, Kevin Milner. On Ends-to-Ends Encryption: Asynchronous Group Messaging with Strong Security Guarantees. ACM Conference on Computer and Communications Security (CCS), 2018, pp. 1802-1819.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1109/sp46214.2022.9833678",
+      "title": "Security Analysis of the MLS Key Derivation",
+      "authors": [
+        "Chris Brzuska",
+        "Eric Cornelissen",
+        "Konrad Kohbrok"
+      ],
+      "year": 2022,
+      "venue": "IEEE Symposium on Security and Privacy (S&P)",
+      "publisher": "IEEE Computer Society",
+      "pages": "2535-2553",
+      "officialSource": "https://doi.org/10.1109/sp46214.2022.9833678",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp46214.2022.9833678",
+      "catalogId": "CL23087",
+      "catalogRowAtCheck": 48551,
+      "citation": "Chris Brzuska, Eric Cornelissen, Konrad Kohbrok. Security Analysis of the MLS Key Derivation. IEEE Symposium on Security and Privacy (S&P), 2022, pp. 2535-2553.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1109/eurosp.2018.00036",
+      "title": "More is Less: On the End-to-End Security of Group Chats in Signal, WhatsApp, and Threema",
+      "authors": [
+        "Paul Rösler",
+        "Christian Mainka",
+        "Jörg Schwenk"
+      ],
+      "year": 2018,
+      "venue": "IEEE European Symposium on Security and Privacy (EuroS&P)",
+      "publisher": "Institute of Electrical and Electronics Engineers",
+      "pages": "415-429",
+      "officialSource": "https://doi.org/10.1109/eurosp.2018.00036",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/eurosp.2018.00036",
+      "catalogId": "EP2017-0713",
+      "catalogRowAtCheck": 19872,
+      "note": "The catalog row carries the IACR ePrint 2017/713 year (2017) with this DOI; OpenAlex dates the published EuroS&P version 2018.",
+      "citation": "Paul Rösler, Christian Mainka, Jörg Schwenk. More is Less: On the End-to-End Security of Group Chats in Signal, WhatsApp, and Threema. IEEE European Symposium on Security and Privacy (EuroS&P), 2018, pp. 415-429.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.48550/arxiv.2607.27510",
+      "title": "Send and Pretend: Exploiting Transcript Consistency Issues in End-to-End Encrypted Group Chats",
+      "authors": [
+        "Gabriel K. Gegenhuber",
+        "Moritz Grefner",
+        "Maximilian Günther",
+        "Matthäus Wininger",
+        "David Schmidt",
+        "Aljosha Judmayer"
+      ],
+      "year": 2026,
+      "venue": "35th USENIX Security Symposium (USENIX Security 26)",
+      "pages": "7115-7134",
+      "officialSource": "https://www.usenix.org/conference/usenixsecurity26/presentation/gegenhuber",
+      "metadataSource": "https://api.openalex.org/works/doi:10.48550/arxiv.2607.27510",
+      "catalogId": "CL1190",
+      "catalogRowAtCheck": 1377,
+      "note": "USENIX Security papers carry no DOI; the catalog row has none. The arXiv DOI is the one OpenAlex records for this paper, with the USENIX page as its landing page.",
+      "citation": "Gabriel K. Gegenhuber, Moritz Grefner, Maximilian Günther, Matthäus Wininger, David Schmidt, Aljosha Judmayer. Send and Pretend: Exploiting Transcript Consistency Issues in End-to-End Encrypted Group Chats. 35th USENIX Security Symposium, 2026, pp. 7115-7134 (arXiv version).",
+      "checkedUtc": "2026-12-23"
     }
   ],
   "enrichmentScope": "Add directly relevant protocol, construction and secure-implementation references for existing lab panels; preserve prior citations, application behavior and rollout acceptance states."

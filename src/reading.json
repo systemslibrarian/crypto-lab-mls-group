@@ -8,6 +8,38 @@
     "note": "The complete MLS protocol specification used as the reference for this teaching subset."
   },
   {
+    "label": "Origin of tree-based group keys (ART)",
+    "citation": "Katriel Cohn-Gordon, Cas Cremers, Luke Garratt, Jon Millican, Kevin Milner. On Ends-to-Ends Encryption: Asynchronous Group Messaging with Strong Security Guarantees. ACM Conference on Computer and Communications Security (CCS), 2018, pp. 1802-1819.",
+    "doi": "10.1145/3243734.3243747",
+    "catalogId": "EP2017-0666",
+    "checkedUtc": "2026-12-23",
+    "note": "Introduces Asynchronous Ratcheting Trees, tree-based Diffie-Hellman that gives a group a shared key even when no two members are online at once and lets it recover after a member is compromised; the tree idea behind this lab's ratchet tree and the property of its PCS walkthrough."
+  },
+  {
+    "label": "Analysis of the MLS key schedule and TreeKEM",
+    "citation": "Chris Brzuska, Eric Cornelissen, Konrad Kohbrok. Security Analysis of the MLS Key Derivation. IEEE Symposium on Security and Privacy (S&P), 2022, pp. 2535-2553.",
+    "doi": "10.1109/sp46214.2022.9833678",
+    "catalogId": "CL23087",
+    "checkedUtc": "2026-12-23",
+    "note": "Proves uniqueness and key indistinguishability for the MLS key schedule, TreeKEM and their composition in Draft 11, abstracting away signatures and authentication as this unsigned lab does; the derivations behind the Key Schedule and TreeKEM Convergence panels."
+  },
+  {
+    "label": "Attacks on deployed group chats",
+    "citation": "Paul Rösler, Christian Mainka, Jörg Schwenk. More is Less: On the End-to-End Security of Group Chats in Signal, WhatsApp, and Threema. IEEE European Symposium on Security and Privacy (EuroS&P), 2018, pp. 415-429.",
+    "doi": "10.1109/eurosp.2018.00036",
+    "catalogId": "EP2017-0713",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that in Signal, WhatsApp and Threema neither the integrity of group messages nor control over group membership is protected end to end, and that Signal's future secrecy does not hold for its groups; compare the lab's membership commits, removed-member lockout and PCS walkthrough."
+  },
+  {
+    "label": "Transcript-consistency attacks on group chats",
+    "citation": "Gabriel K. Gegenhuber, Moritz Grefner, Maximilian Günther, Matthäus Wininger, David Schmidt, Aljosha Judmayer. Send and Pretend: Exploiting Transcript Consistency Issues in End-to-End Encrypted Group Chats. 35th USENIX Security Symposium, 2026, pp. 7115-7134 (arXiv version).",
+    "doi": "10.48550/arxiv.2607.27510",
+    "catalogId": "CL1190",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that major end-to-end encrypted messengers let a malicious group member omit, reorder or alter what different recipients see, including rigged polls; the attack that the lab's “Same epoch key, different conversations” exhibit adapts."
+  },
+  {
     "label": "X25519 primitive",
     "citation": "A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016.",
     "doi": "10.17487/RFC7748",
