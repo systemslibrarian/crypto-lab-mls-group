@@ -47,7 +47,7 @@ test.describe('Python Challenge, this lab', () => {
     expect(await wins(page, EXERCISES[0]!.control, 10)).toBe(0);
     await expect(page.locator('#student-trial')).toContainText('The attacker opened every commit since the copy');
     const received = page.getByRole('region', { name: 'What your program received' });
-    await expect(received).toContainText('copy_member');
+    await expect(received).toContainText('event: send');
     await expect(received).toHaveAttribute('tabindex', '0');
     await page.locator('#student-python-reference summary').click();
     await expect(page.locator('#student-python-reference')).toContainText('predict(scenario) returns a list of 8 answers');
