@@ -30,11 +30,35 @@ In the live demo, members have names (Alice, Bob, Charlie, …) mapped to their 
 - Step through a **Post-Compromise Security** walkthrough: mark a member compromised, then have them commit an Update and watch the epoch secret change. The walkthrough does not test an attacker who still controls the device or signing key.
 - Watch **Access Control** in action: the group sends a real message and a removed member fails to decrypt it while a current member succeeds.
 - Run one-click scenario presets (add, remove, PCS recovery, churn drill), each performing real cryptographic commits.
+- Take the **[Challenge](#challenge-predict-what-a-copied-member-still-gives-away)**: write a Python program that predicts which messages an attacker can read after it copied the secrets of one member, and measure it over fresh histories.
 - Open the optional **Post-Quantum MLS Draft** panel. Select the classical suite modeled here, a proposed ML-KEM-768 + X25519 suite with Ed25519 signatures, or a proposed hybrid suite with ML-DSA-44 signatures. The panel separately labels the intended confidentiality and authentication properties. Its selection is an explanation only: the live group still uses classical X25519, HKDF-SHA256, and AES-128-GCM, and this lab omits even the classical signature layer.
 
 ### Post-quantum MLS context
 
 [RFC 9420 §17.1](https://www.rfc-editor.org/rfc/rfc9420#section-17.1) includes the classical `MLS_128_DHKEMX25519_AES128GCM_SHA256_Ed25519` ciphersuite. The IETF MLS working group's [*ML-KEM and Hybrid Cipher Suites for Messaging Layer Security*, draft-08 §§3.1, 4](https://datatracker.ietf.org/doc/html/draft-ietf-mls-pq-ciphersuites-08#section-3.1), published **18 November 2026**, proposes additional suites. Table 1 assigns the two hybrid examples shown here the proposed values 0x0010 and 0x0020. Its first eight proposed suites use a post-quantum or hybrid KEM with a classical signature. Their post-quantum confidentiality applies only against passive attackers, such as those collecting traffic to decrypt later. An attacker able to forge the classical signatures or the credentials binding them to identities could inject KeyPackages or group operations and compromise later epochs; authentication is still classical. The final three proposed suites use ML-DSA signatures as well. See the draft's [§4 security considerations](https://datatracker.ietf.org/doc/html/draft-ietf-mls-pq-ciphersuites-08#section-4). It remains an **Internet-Draft, not a final RFC**. The comparison is a reading exercise, not a PQ MLS implementation, interoperability test, performance measurement, or a claim that this unsigned teaching model inherits RFC 9420's complete security properties.
+
+## Challenge: Predict What a Copied Member Still Gives Away
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-mls-group/#challenge) lets students write and run Python in the page. It has one exercise, at advanced level.
+
+| The program receives | It must return |
+| --- | --- |
+| the three members at the start, the names of eight messages and a history of `send`, `commit` and `copy_member` steps | a list of eight answers, in the order of the names: `True` if the attacker can read the message |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then plays the history with the same TreeKEM, key schedule and message code as the exhibits, copies the secrets of one member at the named moment, and lets the attacker open every later commit that it can.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The worked solution | every game | It asks who made each commit. Only a commit by the copied member, or one that removes this member, shuts the attacker out. |
+| The starter, which answers `False` for every message | none | In every game at least two messages can be read. |
+| A program that trusts every new epoch | none | Every history has a message after a commit by another member, which the attacker can follow. |
+| The best guess without the history | 1 in 238 | The answers are drawn first. The 238 lists with at least two `True` and two `False` are equally likely. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. The result is about an attacker that copies one member once and then only listens.
+
+The rules of the game are in `src/challenge/copied-member.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `mls-group-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else, so it seals the messages and the secrets of a commit with HMAC-SHA-256 instead of AES-GCM. Its source is in [`python/`](python/), with its own [README](python/README.md).
 
 ## What Can Go Wrong
 
@@ -78,6 +102,13 @@ against the exposed and the current epoch secret, and the removed member's
 lockout against the plaintext a current member read from that same ciphertext.
 The nine-step guided tour is walked end to end, asserting that exactly the four
 committing steps advance the epoch.
+
+The Challenge adds:
+
+- 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 16 tests of the Python kit, which run with `npm test` and need only Python 3.10 or newer.
+- 13 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
 
 ## Research review extension 31 October 2026
 

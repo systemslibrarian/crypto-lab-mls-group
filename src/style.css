@@ -881,9 +881,9 @@ a.skip-link:focus {
    --strip-line is the cell boundary, the lab's control border: 3.2:1 against the
    page at its lightest (top right of the background gradient), 4.1:1 against a
    cell and 3.5:1 against a hovered cell. Each cell draws its own top and left
-   line; the list draws the right and bottom edge. Thirteen cells do not fit one
-   readable row, so a desktop shows two rows of seven (the last cell takes the
-   two slots left over), a narrow window four columns and a phone two. */
+   line; the list draws the right and bottom edge. Fourteen cells do not fit one
+   readable row, so a desktop shows two rows of seven, a narrow window four
+   columns (the last cell takes the slots left over) and a phone two. */
 .exhibit-strip { --strip-line: var(--border); margin: 1.25rem 0; }
 .exhibit-strip > ol {
   display: grid;
@@ -930,12 +930,57 @@ a.skip-link:focus {
   .exhibit-strip > ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .exhibit-strip > ol > li:last-child:nth-child(7n+6) { grid-column: auto; }
   .exhibit-strip > ol > li:last-child:nth-child(4n+1) { grid-column: 1 / -1; }
+  .exhibit-strip > ol > li:last-child:nth-child(4n+2) { grid-column: span 3; }
 }
 @media (max-width: 760px) {
   .exhibit-strip > ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* An odd last cell takes the whole row. */
   .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
+
+/* The Challenge. The shared panel brings its own stylesheet and reads the --student-* names;
+   they point at this lab's own colours. */
+.cl-hero + .challenge-callout { margin: 1rem 0 0; border: 1px solid var(--accent); background: var(--bg-panel); }
+.cl-hero + .challenge-callout a { color: var(--accent); font-weight: 700; }
+#challenge {
+  --student-accent: var(--accent);
+  --student-accent-hover: #7fe0d3;
+  --student-accent-ink: var(--bg);
+  --student-bg: var(--bg);
+  --student-bg-raised: #21324a;
+  --student-surface: var(--bg-panel);
+  --student-surface-2: #203048;
+  --student-surface-3: var(--bg-elevated);
+  --student-border: var(--border);
+  --student-border-strong: #8aa3c4;
+  --student-text: var(--text);
+  --student-text-dim: #c9d6ec;
+  --student-text-muted: #b0c1dc;
+  --student-neutral: #b0c1dc;
+  --student-neutral-bg: #21324a;
+  --student-ok: var(--accent);
+  --student-ok-bg: #12332f;
+  --student-ok-ink: var(--text);
+  --student-warning: #ffd27a;
+  --student-warning-bg: #33290f;
+  --student-alarm: var(--danger);
+  --student-alarm-bg: #3a1d24;
+  --student-alarm-ink: var(--text);
+  --student-mono: ui-monospace, 'SF Mono', 'Cascadia Code', monospace;
+  --student-display: 'Space Grotesk', 'Segoe UI', sans-serif;
+  scroll-margin-top: 5rem;
+  margin: 1.25rem 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-panel);
+}
+#challenge details { padding: .8rem 1rem; }
+#challenge #student-trace { max-height: 20rem; overflow-y: auto; }
+/* The page's own rules for every details, summary and small are undone here. */
+#challenge details > summary { margin: 0; padding: 0; border: 0; }
+#challenge details > * + * { margin-top: .8rem; }
+#challenge small { color: inherit; }
 
 /* ── The end of the page: Further reading, Related demos, the verse ──────── */
 #further-reading,

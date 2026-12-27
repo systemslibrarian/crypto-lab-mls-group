@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-12-27T22:15:59.482Z",
+  "testFile": "src/challenge",
+  "sourceSha256": "de094194cd59d3a649d10e7aa7d5886619d78a3b9fcc14337cca57ce63aa0f17",
+  "baselineArtifactSha256": "7d186b56c662a9811f5b211f4879ed73a26862796c3fe56de2b5202fd753da26",
+  "restoredArtifactSha256": "7d186b56c662a9811f5b211f4879ed73a26862796c3fe56de2b5202fd753da26",
+  "mutations": [
+    {
+      "name": "a game with a wrong prediction is won",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "bb7b7ac0bbaf5e1cc8d9eb91424a0df8e2cdb277ee94e5bdda5eb1411ce59533",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "a wrong prediction counts as right",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "43b9bce0d0c122b93bb76d3dddd9b6d07e35166bcc78b62ebeca09c94950c21f",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "the copy does not hold the private key of its own member",
+      "file": "src/challenge/copied-member.ts",
+      "artifactSha256": "4a38f9fd4cf8dd33d2a19840fd51702041b3b192f1d50dc7185ffb7035c09e7e",
+      "failedTest": "reproduces every history that was worked out by hand, with the real group"
+    },
+    {
+      "name": "the attacker is given the fresh secret of every commit",
+      "file": "src/challenge/copied-member.ts",
+      "artifactSha256": "83de556b947fb40d3410420548941fbf3fb6969537942325457283862e26949b",
+      "failedTest": "reproduces every history that was worked out by hand, with the real group"
+    },
+    {
+      "name": "the attacker does not carry the secret of the epoch before",
+      "file": "src/challenge/copied-member.ts",
+      "artifactSha256": "1d3191ed13eaa88eea7f473528378dedc1164fd234e27bd0e983729c8211bbee",
+      "failedTest": "reproduces every history that was worked out by hand, with the real group"
+    }
+  ],
+  "allKilled": true
+}

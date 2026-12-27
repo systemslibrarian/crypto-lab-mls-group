@@ -9,6 +9,7 @@ import { memberName } from './group/members';
 import { deriveConvergence } from './tree/treekem';
 import { expandWithLabel } from './crypto/hkdf';
 import { randomBytes, u16be, utf8 } from './crypto/ciphersuite';
+import { placeCallout } from './challenge/panel';
 import { renderExhibitStrip, markCurrentExhibit, followExhibitStrip } from './ui/exhibit-strip';
 
 // ── small helpers ──────────────────────────────────────────────────────────
@@ -1174,6 +1175,8 @@ export function renderApp(root: HTMLDivElement, state: GroupStateModel = createI
   }
 
   root.appendChild(header);
+  // The Challenge stands after <main> in index.html, so a redraw never empties a student's program.
+  strip.push({ id: 'challenge', title: 'Challenge' });
   root.appendChild(renderExhibitStrip(strip));
   root.appendChild(main);
 
@@ -1184,6 +1187,7 @@ export function renderApp(root: HTMLDivElement, state: GroupStateModel = createI
     }
   }
 
+  placeCallout();
   followExhibitStrip();
   markCurrentExhibit();
 

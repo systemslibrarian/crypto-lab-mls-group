@@ -1,5 +1,6 @@
 import './style.css';
 import { renderApp } from './app';
+import { mountMlsGroupChallenge } from './student-challenge';
 
 function setupThemeToggle(button: HTMLButtonElement): void {
   const root = document.documentElement;
@@ -26,3 +27,4 @@ if (!app) {
 
 const { themeButton } = renderApp(app);
 setupThemeToggle(themeButton);
+mountMlsGroupChallenge(document.getElementById('challenge')!);
