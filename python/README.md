@@ -42,8 +42,9 @@ Each step is a dictionary with `event` and more entries:
 The `change` of a commit is `update`, `add` or `remove`. With `add` and `remove`, the entry `member`
 names the person who joins or leaves. A member never removes itself.
 
-What a commit does: its author makes a fresh secret and seals it to the private key of each other member
-who stays. The keys of the new epoch come from this fresh secret and from a secret of the epoch before.
+What a commit does: its author makes a fresh secret and seals it to the public key of each other member
+who stays, so that only the matching private key opens it. The keys of the new epoch come from this fresh
+secret and from a secret of the epoch before.
 
 What a member holds: its private key, the secret that leads to the next epoch, and one chain for each
 sender in this epoch. A chain gives one key for each message and only runs forward. Used keys and the

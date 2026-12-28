@@ -25,7 +25,7 @@ export function mountMlsGroupChallenge(panel: HTMLElement): void {
         'The success rate is the percentage of fresh histories for which all your predictions were right. The result is about an attacker that copies one member once and then only listens. This lab leaves out the signatures of MLS, and an attacker who still controls the device or the signing key can do more.',
       card: {
         construction:
-          'Every commit starts a new epoch. Its author makes a fresh secret and seals it to the private key of each other member who stays. The keys of the new epoch come from this fresh secret together with a secret of the epoch before. In each epoch, every sender has a chain that gives one key for each message and only runs forward.',
+          'Every commit starts a new epoch. Its author makes a fresh secret and seals it to the public key of each other member who stays, so that only the matching private key opens it. The keys of the new epoch come from this fresh secret together with a secret of the epoch before. In each epoch, every sender has a chain that gives one key for each message and only runs forward.',
         game: 'The copy holds the member’s private key, the secret that leads to the next epoch, and the current chains of all senders. Used keys and older epochs are already deleted, so they are not in the copy. The attacker opens every later commit that it can open. It never sends or changes anything.',
         budget: 'Reading the scenario is free, and you may do it up to 8 times. You get one list of answers per game.',
         predict:
@@ -44,7 +44,7 @@ export function mountMlsGroupChallenge(panel: HTMLElement): void {
       solutionTitle: 'Ask who made the commit.',
       prediction: 'Every fresh game is won: 100% success.',
       solutionExplanation:
-        'The program keeps one fact: whether the attacker can follow the group at this moment. The copy lets it in. A commit by another member does not shut it out, because the fresh secret is also sealed to the copied private key. A commit by the copied member does, because an author does not seal the secret to itself. The removal of the copied member does so too. After that the attacker lacks one secret in the row, so later commits do not bring it back. Messages from before the copy stay safe, because their keys were deleted. A program that thinks that any new epoch helps is wrong in every game here.',
+        'The program keeps one fact: whether the attacker can follow the group at this moment. The copy lets it in. A commit by another member does not shut it out, because the copied private key also opens the fresh secret. A commit by the copied member does, because an author does not seal the secret to itself. The removal of the copied member does so too. After that the attacker lacks one secret in the row, so later commits do not bring it back. Messages from before the copy stay safe, because their keys were deleted. A program that thinks that any new epoch helps is wrong in every game here.',
       createGame: () => createCopiedMemberGame(),
     },
     returnShape:
